@@ -4,6 +4,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 ![MCP](https://img.shields.io/badge/MCP-stdio%20%2F%20JSON--RPC%202.0-6E56CF)
+[![M8ven Score](https://m8ven.ai/badge/mcp/khadim123/youtube-mcp)](https://m8ven.ai/mcp/khadim123/youtube-mcp?s=readme)
 
 A local [Model Context Protocol](https://modelcontextprotocol.io) server that gives any MCP client
 (Codex, Claude Desktop, etc.) direct control over a YouTube channel through the official

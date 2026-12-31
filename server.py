@@ -146,29 +146,31 @@ def _require(a, *keys):
     missing = [k for k in keys if not a.get(k)]
     if missing: raise RuntimeError(f"Missing required argument(s): {', '.join(missing)}")
 
+READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": True}
+WRITE = {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": True, "openWorldHint": True}
 TOOLS = [
- {"name": "youtube_channel", "description": "Get own channel info and statistics.",
+ {"name": "youtube_channel", "description": "Get own channel info and statistics.", "annotations": READ_ONLY,
   "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False}},
- {"name": "youtube_list_videos", "description": "List own videos incl. private/scheduled (uploads-playlist order, newest first) with privacy, publishAt, duration, views.",
+ {"name": "youtube_list_videos", "description": "List own videos incl. private/scheduled (uploads-playlist order, newest first) with privacy, publishAt, duration, views.", "annotations": READ_ONLY,
   "inputSchema": {"type": "object", "properties": {"max_results": {"type": "integer", "default": 50, "minimum": 1, "maximum": 500}}, "additionalProperties": False}},
- {"name": "youtube_list_scheduled", "description": "List only scheduled (private with future publishAt) videos, sorted by publish time. Scans up to max_results uploads.",
+ {"name": "youtube_list_scheduled", "description": "List only scheduled (private with future publishAt) videos, sorted by publish time. Scans up to max_results uploads.", "annotations": READ_ONLY,
   "inputSchema": {"type": "object", "properties": {"max_results": {"type": "integer", "default": 200, "minimum": 1, "maximum": 500}}, "additionalProperties": False}},
- {"name": "youtube_get_video", "description": "Get one video's snippet/status/contentDetails/statistics by ID.",
+ {"name": "youtube_get_video", "description": "Get one video's snippet/status/contentDetails/statistics by ID.", "annotations": READ_ONLY,
   "inputSchema": {"type": "object", "properties": {"video_id": {"type": "string"}}, "required": ["video_id"], "additionalProperties": False}},
- {"name": "youtube_update_video", "description": "Update title/description/tags/category. Unspecified fields (incl. language) are preserved.",
+ {"name": "youtube_update_video", "description": "Update title/description/tags/category. Unspecified fields (incl. language) are preserved.", "annotations": WRITE,
   "inputSchema": {"type": "object", "properties": {
       "video_id": {"type": "string"}, "title": {"type": "string"},
       "description": {"type": "string"}, "tags": {"type": "array", "items": {"type": "string"}},
       "category_id": {"type": "string"}}, "required": ["video_id"], "additionalProperties": False}},
- {"name": "youtube_reschedule", "description": "Reschedule a video to a new publish time (ISO8601 UTC, e.g. 2026-12-27T13:00:00Z). Sets privacy private until then; other status fields preserved.",
+ {"name": "youtube_reschedule", "description": "Reschedule a video to a new publish time (ISO8601 UTC, e.g. 2026-12-27T13:00:00Z). Sets privacy private until then; other status fields preserved.", "annotations": WRITE,
   "inputSchema": {"type": "object", "properties": {
       "video_id": {"type": "string"}, "publish_at_utc": {"type": "string"}},
       "required": ["video_id", "publish_at_utc"], "additionalProperties": False}},
- {"name": "youtube_set_thumbnail", "description": "Upload a thumbnail image file (jpg/png, max 2MB, local path) for a video.",
+ {"name": "youtube_set_thumbnail", "description": "Upload a thumbnail image file (jpg/png, max 2MB, local path) for a video.", "annotations": WRITE,
   "inputSchema": {"type": "object", "properties": {
       "video_id": {"type": "string"}, "image_path": {"type": "string"}},
       "required": ["video_id", "image_path"], "additionalProperties": False}},
- {"name": "youtube_analytics", "description": "Channel analytics report. metrics e.g. views,estimatedMinutesWatched,subscribersGained; dimensions e.g. day,video,insightTrafficSourceType; optional filters/sort/max_results.",
+ {"name": "youtube_analytics", "description": "Channel analytics report. metrics e.g. views,estimatedMinutesWatched,subscribersGained; dimensions e.g. day,video,insightTrafficSourceType; optional filters/sort/max_results.", "annotations": READ_ONLY,
   "inputSchema": {"type": "object", "properties": {
       "start_date": {"type": "string", "description": "YYYY-MM-DD"}, "end_date": {"type": "string", "description": "YYYY-MM-DD"},
       "metrics": {"type": "string", "default": "views,estimatedMinutesWatched,subscribersGained,subscribersLost"},
